@@ -15,15 +15,34 @@ String formatRupiah(int nilai) {
   return 'Rp$hasil';
 }
 
-/// Gambar fallback lokal jika URL dari API kosong/tidak bisa dimuat.
-String fallbackImage(String id) {
+/// Foto lokal berlisensi untuk setiap destinasi. Dipakai ketika URL gambar
+/// dari API kosong, tidak valid, gagal dimuat, atau perangkat sedang offline.
+const Map<String, String> fotoLokalDestinasi = <String, String>{
+  'danau toba': 'assets/images/danau_toba_foto.jpg',
+  'raja ampat': 'assets/images/raja_ampat_foto.jpg',
+  'candi borobudur': 'assets/images/borobudur_foto.jpg',
+  'gunung bromo': 'assets/images/bromo_foto.jpg',
+  'ubud': 'assets/images/ubud_foto.jpg',
+  'tanjung puting': 'assets/images/tanjung_puting_foto.jpg',
+  'kawah ijen': 'assets/images/kawah_ijen_foto.jpg',
+  'pantai kuta': 'assets/images/pantai_kuta_foto.jpg',
+  'danau kelimutu': 'assets/images/danau_kelimutu_foto.jpg',
+  'candi prambanan': 'assets/images/candi_prambanan_foto.jpg',
+  'bukit lawang': 'assets/images/bukit_lawang_foto.jpg',
+  'pantai derawan': 'assets/images/pantai_derawan_foto.jpg',
+};
+
+String fallbackImage(String id, {String? nama}) {
+  final String kunciNama = (nama ?? '').trim().toLowerCase();
+  final String? dariNama = fotoLokalDestinasi[kunciNama];
+  if (dariNama != null) return dariNama;
   final int nomor = int.tryParse(id) ?? 1;
-  final int indeks = ((nomor - 1) % 6) + 1;
-  return 'assets/images/wisata_$indeks.png';
+  final List<String> semua = fotoLokalDestinasi.values.toList(growable: false);
+  return semua[(nomor - 1) % semua.length];
 }
 
 bool validImageUrl(String url) {
-  final Uri? uri = Uri.tryParse(url);
+  final Uri? uri = Uri.tryParse(url.trim());
   return uri != null &&
       (uri.scheme == 'http' || uri.scheme == 'https') &&
       uri.host.isNotEmpty;

@@ -154,10 +154,7 @@ class _HomePageState extends State<HomePage> {
                 child: Center(child: CircularProgressIndicator()),
               )
             else if (_error != null && _items.isEmpty)
-              _ErrorBox(
-                pesan: _error!,
-                onRetry: _loadInitial,
-              )
+              _ErrorBox(pesan: _error!, onRetry: _loadInitial)
             else if (_items.isEmpty)
               const Padding(
                 padding: EdgeInsets.symmetric(vertical: 50),
@@ -171,21 +168,14 @@ class _HomePageState extends State<HomePage> {
                   child: Center(child: CircularProgressIndicator()),
                 )
               else if (_error != null)
-                _ErrorBox(
-                  pesan: _error!,
-                  onRetry: _loadMore,
-                  kecil: true,
-                )
+                _ErrorBox(pesan: _error!, onRetry: _loadMore, kecil: true)
               else if (!_hasMore)
                 const Padding(
                   padding: EdgeInsets.symmetric(vertical: 14),
                   child: Center(
                     child: Text(
                       'Semua destinasi sudah dimuat.',
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: Color(0xFF64748B),
-                      ),
+                      style: TextStyle(fontSize: 12, color: Color(0xFF64748B)),
                     ),
                   ),
                 )

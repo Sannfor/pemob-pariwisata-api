@@ -18,12 +18,14 @@ class WisataApi {
 
   final String baseUrl;
   final http.Client _client;
+  // Emulator yang sangat sibuk dapat memerlukan lebih dari 15 detik untuk
+  // menyelesaikan permintaan pertama; batas ini tetap menghasilkan error UI
+  // yang jelas bila server benar-benar tidak dapat dijangkau.
+  static const Duration _batasWaktu = Duration(seconds: 45);
 
   Future<List<Wisata>> fetchPage({required int page, int limit = 5}) async {
     final Uri uri = Uri.parse('$baseUrl?page=$page&limit=$limit');
-    final http.Response response = await _client
-        .get(uri)
-        .timeout(const Duration(seconds: 15));
+    final http.Response response = await _client.get(uri).timeout(_batasWaktu);
 
     if (response.statusCode != 200) {
       throw Exception('Gagal memuat data (${response.statusCode})');
@@ -49,9 +51,7 @@ class WisataApi {
 
   Future<Wisata> fetchDetail(String id) async {
     final Uri uri = Uri.parse('$baseUrl/$id');
-    final http.Response response = await _client
-        .get(uri)
-        .timeout(const Duration(seconds: 15));
+    final http.Response response = await _client.get(uri).timeout(_batasWaktu);
 
     if (response.statusCode != 200) {
       throw Exception('Gagal memuat detail (${response.statusCode})');

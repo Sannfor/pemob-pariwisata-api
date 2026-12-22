@@ -16,11 +16,16 @@ class WisataImage extends StatelessWidget {
   final BoxFit fit;
 
   Widget _fallback() {
+    final String lokal = fallbackImage(wisata.id, nama: wisata.nama);
     return Image.asset(
-      fallbackImage(wisata.id),
+      lokal,
+      key: ValueKey<String>('foto-lokal-$lokal'),
       height: height,
       width: double.infinity,
       fit: fit,
+      gaplessPlayback: true,
+      filterQuality: FilterQuality.medium,
+      semanticLabel: 'Foto destinasi ${wisata.nama}',
       errorBuilder: (_, _, _) => Container(
         height: height,
         color: const Color(0xFFE2E8F0),
@@ -40,25 +45,30 @@ class WisataImage extends StatelessWidget {
     }
 
     return Image.network(
-      wisata.gambar,
+      wisata.gambar.trim(),
+      key: ValueKey<String>('foto-jaringan-${wisata.id}'),
       height: height,
       width: double.infinity,
       fit: fit,
+      gaplessPlayback: true,
+      filterQuality: FilterQuality.medium,
+      semanticLabel: 'Foto destinasi ${wisata.nama}',
       errorBuilder: (_, _, _) => _fallback(),
-      loadingBuilder: (BuildContext context, Widget child, ImageChunkEvent? progress) {
-        if (progress == null) return child;
-        return Container(
-          height: height,
-          color: const Color(0xFFE2E8F0),
-          child: const Center(
-            child: SizedBox(
-              width: 24,
-              height: 24,
-              child: CircularProgressIndicator(strokeWidth: 2),
-            ),
-          ),
-        );
-      },
+      loadingBuilder:
+          (BuildContext context, Widget child, ImageChunkEvent? progress) {
+            if (progress == null) return child;
+            return Container(
+              height: height,
+              color: const Color(0xFFE2E8F0),
+              child: const Center(
+                child: Icon(
+                  Icons.photo_outlined,
+                  color: Color(0xFF94A3B8),
+                  size: 32,
+                ),
+              ),
+            );
+          },
     );
   }
 }

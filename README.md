@@ -9,7 +9,12 @@ Aplikasi Flutter untuk tugas **Membuat Tampilan Aplikasi Wisata** pada materi RE
 - Data online dengan pagination `page` dan `limit` (5 destinasi per halaman).
 - `ScrollController` memanggil `loadMore()` saat pengguna mendekati bagian bawah, ditambah tombol **Muat lagi**.
 - Pull-to-refresh, indikator loading, pesan error, tombol coba lagi, dan status semua data sudah dimuat.
-- Gambar memiliki fallback aset lokal bila gagal dimuat.
+- Destinasi yang URL gambarnya kosong atau gagal dimuat langsung memakai foto lokal; seluruh dua belas destinasi memiliki foto lokal berlisensi sebagai cadangan bila jaringan gagal.
+- Daftar destinasi API berisi dua belas tempat. Foto lokal disimpan sebagai JPEG RGB 1200 × 750 dan dipetakan berdasarkan nama destinasi, bukan nomor urut, sehingga Raja Ampat atau destinasi lain tidak akan salah mendapat foto.
+
+## Foto destinasi
+
+URL gambar dari API tetap dipakai bila valid. Bila URL kosong, gagal dimuat, atau perangkat offline, aplikasi menampilkan foto lokal yang sesuai untuk destinasi tersebut. Seluruh foto berasal dari Wikimedia Commons dengan lisensi Creative Commons, kemudian dipotong dan diubah ukurannya. Atribusi lengkap tersedia di [ATTRIBUTIONS.md](ATTRIBUTIONS.md).
 
 ## Konfigurasi endpoint (rahasia)
 

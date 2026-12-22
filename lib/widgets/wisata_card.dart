@@ -24,9 +24,7 @@ class WisataCard extends StatelessWidget {
       child: InkWell(
         onTap: () {
           Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => DetailPage(wisata: wisata),
-            ),
+            MaterialPageRoute<void>(builder: (_) => DetailPage(wisata: wisata)),
           );
         },
         child: Column(
